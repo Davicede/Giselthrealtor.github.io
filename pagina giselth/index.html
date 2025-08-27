@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giselth D'Lacoste - Realtor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="zonas.html" />
+  <link rel="stylesheet" href="sobre-mi.html" />
+</head>
+<body>
+  <header>
+      <img src="img/logopng2.png" alt="Logo" class="logo">
+  <!-- Otros elementos del header -->
+    <h1>Giselth D'Lacoste</h1>
+    <nav>
+      <ul>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="zonas.html">Áreas de servicio</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+  <section id="Bienvenido" class="seccion-clara">
+  <div class="bienvenido-contenido">
+    
+    <!-- Texto a la izquierda -->
+    <div class="texto-bienvenida">
+      <h1>Bienvenido</h1>
+      <h2>
+        Bienvenido a mi espacio inmobiliario, donde cada detalle cuenta. Me apasiona ayudarte a 
+        transformar sueños en hogares, y por eso he creado esta plataforma pensando en ti: clara, 
+        funcional y llena de recursos útiles para que tomes decisiones informadas y seguras. 
+        Aquí encontrarás propiedades seleccionadas con criterio, guías prácticas y atención 
+        personalizada en cada paso del proceso. Mi compromiso es brindarte una experiencia 
+        profesional, cercana y eficiente, porque tu confianza merece lo mejor.
+      </h2>
+    </div>
+
+    <!-- Imagen a la derecha -->
+    <div class="imagen-bienvenida">
+      <img src="img/foto1.JPG" alt="Imagen sobre ventas de casas" />
+    </div>
+
+  </div>
+</section>
+
+
+
+  <section class="formulario-contenedor">
+  <h2>Formulario de contacto</h2>
+  <form id="form-contacto">
+    <label for="nombre">Nombre:</label>
+    <input type="text" name="nombre" required />
+
+    <label for="telefono">Teléfono:</label>
+    <input type="tel" name="telefono" required />
+
+    <label for="correo">Correo electrónico:</label>
+    <input type="email" name="correo" required />
+
+    <label for="tipo">Tipo de cliente:</label>
+    <select name="tipo" required>
+      <option value="">Selecciona una opción</option>
+      <option value="Comprador">Comprador</option>
+      <option value="Vendedor">Vendedor</option>
+      <option value="Alquiler">Alquiler</option>
+      <option value="Otro">Otro</option>
+    </select>
+
+    <button type="submit">Enviar</button>
+    <p id="respuesta"></p>
+  </form>
+</section>
+
+  </form>
+</section>
+    
+    </select>
+
+  </form>
+</section>
+
+  </main>
+
+  <footer>
+    <p>📞 Tel: +1 (229) 621-1153 | 📧 Email: dlacosterealtortx@gmail.com</p>
+    <p>
+      <a href="https://www.instagram.com/GiselthRealtor/" target="_blank">Instagram</a> |
+      <a href="https://api.whatsapp.com/send?phone=12296211153" target="_blank">Whatsapp</a> |
+      <a href="https://www.youtube.com/@giselthrealtor" target="_blank">Youtube</a>
+      <a href="https://www.tiktok.com/@giselth.realtor" target="_blank">TikTok</a>
+    </p>
+  </footer>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("form-contacto");
+    const respuesta = document.getElementById("respuesta");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const data = new FormData(form);
+
+      fetch("https://script.google.com/macros/s/AKfycbxO5P7-wC1G7GwhGC9o2CrZ2IWvT9ppN_nhGjn_LlZI8_MEUQcdROUbtTp75STZp_hVAg/exec", {
+        method: "POST",
+        body: data
+      })
+      .then(response => response.text())
+      .then(text => {
+        respuesta.textContent = "✅ Datos enviados correctamente.";
+        form.reset();
+      })
+      .catch(error => {
+        console.error("❌ Error al enviar:", error);
+        respuesta.textContent = "❌ Error al enviar. Revisa la consola.";
+      });
+    });
+  });
+</script>
+</body>
+</html>
+
